@@ -1,1 +1,18 @@
 TBD.
+
+### Short-circuiting purge based on environment or other factors
+
+Updates include a filter, `do_akamai_purge`, that you can hook in to in order to not send a purge request. For example:
+
+```php
+function purge_only_on_production() {
+    return 'production' === getenv( 'WP_ENV' );
+}
+\add_filter( 'do_akamai_purge', 'purge_only_on_production' );
+```
+
+The filter's signature is:
+
+```php
+$do_purge = \apply_filter( 'do_akamai_purge', true, $array_of_tags_to_purge );
+```
