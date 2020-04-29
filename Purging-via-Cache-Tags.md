@@ -5,7 +5,7 @@ TBD.
   - `akamai_purge_post_statuses` (`[ 'publish', 'trash', 'future', 'draft' ]`)
   - TODO: `akamai_purge_term_statuses` (`[ ??? ]`)
 - actions:
-  - `akamai_purging` ( `$action`, `$item_type`, `$item`, `$cache_tags`, `$purge_type`, ??? )
+  - `akamai_purge` ( `$action`, `$item_type`, `$item`, `$cache_tags`, `$purge_type`, ??? )
 
 ### Short-circuiting purge based on environment or other factors
 
