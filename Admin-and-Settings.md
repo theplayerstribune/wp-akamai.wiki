@@ -1,3 +1,3 @@
 TBD
 
-- filter: `ak_validate_settings`
+- filter: `ak_settings_to_validate`
