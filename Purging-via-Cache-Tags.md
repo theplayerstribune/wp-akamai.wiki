@@ -1,5 +1,8 @@
 TBD.
 
+- filter: `akamai_purge_post_statuses` (`[ 'publish', 'trash', 'future', 'draft' ]`)
+- TODO filter: `akamai_purge_term_statuses` (`[ ??? ]`)
+
 ### Short-circuiting purge based on environment or other factors
 
 Updates include a filter, `do_akamai_purge`, that you can hook in to in order to not send a purge request. For example:
