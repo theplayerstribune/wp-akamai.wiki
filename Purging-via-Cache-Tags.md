@@ -1,6 +1,8 @@
 TBD.
 
-- filter: `akamai_purge_post_statuses` (`[ 'publish', 'trash', 'future', 'draft' ]`)
+- filters: 
+  - `akamai_purge_post_actions` (`[ 'save_post', 'deleted_post', 'trashed_post', 'delete_attachment', 'future_to_publish' ]`)
+  - `akamai_purge_post_statuses` (`[ 'publish', 'trash', 'future', 'draft' ]`)
 - TODO filter: `akamai_purge_term_statuses` (`[ ??? ]`)
 
 ### Short-circuiting purge based on environment or other factors
