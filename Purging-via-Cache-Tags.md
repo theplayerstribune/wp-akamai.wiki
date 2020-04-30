@@ -29,5 +29,5 @@ function purge_only_on_production() {
 The filter's signature is:
 
 ```php
-$do_purge = \apply_filters( 'akamai_do_purge', true, $array_of_tags_to_purge );
+$do_purge = \apply_filters( 'akamai_do_purge', true, $action, $item_type, $item, $cache_tags, $purge_type );
 ```
