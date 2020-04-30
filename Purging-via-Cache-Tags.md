@@ -13,7 +13,8 @@ TBD.
   - `akamai_purge_post_tags` ("")
 
 - actions:
-  - `akamai_purge` ( `$action`, `$item_type`, `$item`, `$cache_tags`, `$purge_type`, ??? )
+  - `akamai_to_purge`
+  - `akamai_purged`
 
 ### Short-circuiting purge based on environment or other factors
 
