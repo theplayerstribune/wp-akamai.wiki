@@ -4,6 +4,12 @@ TBD.
   - `akamai_purge_post_actions` (`[ 'save_post', 'deleted_post', 'trashed_post', 'delete_attachment', 'future_to_publish' ]`)
   - `akamai_purge_post_statuses` (`[ 'publish', 'trash', 'future', 'draft' ]`)
   - TODO: `akamai_purge_term_statuses` (`[ ??? ]`)
+  - `akamai_always_purged_tags` (`$tags, $ak_cache_tags_instance`)
+  - `akamai_purge_post_related_posts` (`$tags, $post, $ak_cache_tags_instance`)
+  - `akamai_purge_post_related_terms` ("")
+  - `akamai_purge_post_related_authors` ("")
+  - `akamai_purge_post_tags` ("")
+
 - actions:
   - `akamai_purge` ( `$action`, `$item_type`, `$item`, `$cache_tags`, `$purge_type`, ??? )
 
