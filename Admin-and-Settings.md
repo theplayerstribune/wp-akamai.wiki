@@ -1,3 +1,5 @@
+_[&lt; Back to home](https://github.com/theplayerstribune/wp-akamai/wiki)_
+
 ## Akamai for WP
 
 When the plugin is activated, and the user is logged on to the WP Admin interface with sufficient capabilites, you should see a new menu in your navigation: **Akamai for WP**. This menu is a single page that includes all of the current settings and keys to run the Akamai WP plugin. The sections include:
