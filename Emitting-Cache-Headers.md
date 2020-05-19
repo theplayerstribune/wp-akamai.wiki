@@ -5,7 +5,9 @@
 > *Do not add this plugin to a working sight without testing and seeing what headers it adds to your front end!*
 > <br>_— Philip (TPT)_
 
-The plugin "emits", ie sends / adds, two headers to WordPress: `Cache-Control` and `Edge-Cache-Tag`. The use and general control of these headers is managed in [Admin and Settings](https://github.com/theplayerstribune/wp-akamai/wiki/Admin-and-Settings#cache-options), but there are a number of hooks for further customization:
+The plugin "emits", ie sends / adds, two headers to WordPress: `Cache-Control` and `Edge-Cache-Tag`. The use and general control of these headers is managed in [Admin and Settings](https://github.com/theplayerstribune/wp-akamai/wiki/Admin-and-Settings#cache-options), but there are a number of hooks for further customization.
+
+[&lt;&nbsp; Back to home](https://github.com/theplayerstribune/wp-akamai/wiki)
 
 ## Hooks
 
