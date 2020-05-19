@@ -28,11 +28,11 @@ This section will allow the user to send purge requests to Akamai directly using
 
 -   **`akamai_settings_to_validate( $settings, $admin )`:**
     - `$settings` `[string=>string]`: The updated list of settings sent in the POST request. The returned list is forwarded to validation.   
-    - `$admin` `Akamai\WordPress\Admin\Admin`: The admin singleton instance, which you can use to set your own, custom errors, warnings or notices.
+      `$admin` `Akamai\WordPress\Admin\Admin`: The admin singleton instance, which you can use to set your own, custom errors, warnings or notices.
     - This filter can be used to channel / enforce rules or restrictions on settings without having to edit the settings page manually, or to add extra validation. Example:
 
       ```php
-      add_filter( 'akamai_settings_to_validate', 'disallow_delete_purges', 10, 2 );
+      \add_filter( 'akamai_settings_to_validate', 'disallow_delete_purges', 10, 2 );
       function disallow_delete_purges( $settings, $admin ) {
           if ( isset( $settings['purge-type'] ) && 'delete' === $settings['purge-type'] ) {
               $settings['purge-type'] = 'invalidate';
@@ -50,7 +50,7 @@ This section will allow the user to send purge requests to Akamai directly using
 
       ```php
       $your_ctx = $this;
-      add_action( 'akamai_settings_page_template', 'include_section' );
+      \add_action( 'akamai_settings_page_template', 'include_section' );
       function include_section() use ( $your_ctx ) {
           $current = $your_ctx->get_new_setting();
           <?php 
