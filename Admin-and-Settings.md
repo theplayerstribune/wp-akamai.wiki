@@ -1,8 +1,8 @@
-![](https://github.com/theplayerstribune/wp-akamai/raw/mm/working/assets/banner-1544x500.jpg)
-
 ## Akamai for WP
 
 When the plugin is activated, and the user is logged on to the WP Admin interface with sufficient capabilites, you should see a new menu in your navigation: **Akamai for WP**. This menu is a single page that includes all of the current settings and keys to run the Akamai WP plugin. The sections include:
+
+<img src="https://user-images.githubusercontent.com/11182894/82369653-3b91a400-99cc-11ea-991e-522606732d9b.png" width="600">
 
 ### API Credentials
 
