@@ -9,24 +9,42 @@ The plugin "emits", ie sends / adds, two headers to WordPress: `Cache-Control` a
 
 ## Hooks
 
+The below hooks are specific to emitting cache headers. But you can perform further customization by hooking into cache tag filters, eg `akamai_emit_post_tags`. See [Cache Tags](https://github.com/theplayerstribune/wp-akamai/wiki/Cache-Tags) for these.
+
 ### Filter Hooks
 
+-   **`akamai_do_emit_cache_control( $do_emit, $wp_query, $cache )`:**
+    - `$do_emit` `bool`: Whether to emit the header: ie the current admin menu setting.   
+      `$wp_query` `WP_Query`: The main query object.   
+      `$cache` `Akamai\WordPress\Cache\Cache_Headers`: The cache headers singleton instance, which has helpful helpers!
+    - This filter can be used to short-circuit or force emitting the `Cache-Control` header. Example:
+
+      ```php
+      \add_filter( 'akamai_do_emit_cache_control', '__return_false' );
+      ```
+
+      ... or ...
+
+      ```php
+      \add_filter( 'akamai_do_emit_cache_control', 'single_posts_only', 10, 2 );
+      function single_posts_only( $do_emit, $wp_query ) {
+          return is_a( $wp_query, 'WP_Query') && $wp_query->is_single();
+      }
+      ```
+-   **`akamai_do_emit_cache_tags( $do_emit, $wp_query, $cache )`:**
+    - `$do_emit`    `bool`: Whether to emit the header: ie the current admin menu setting.   
+      `$wp_query`   `WP_Query`: The main query object.   
+      `$cache`      `Akamai\WordPress\Cache\Cache_Headers`: The cache headers singleton instance, which has helpful helpers!
+    - This filter can be used to short-circuit or force emitting the `Edge-Cache-Tags` header. Example:
+
+      ```php
+      \add_filter( 'akamai_do_emit_cache_tags', 'feeds_only', 10, 2 );
+      function feeds_only( $do_emit, $wp_query ) {
+          return is_a( $wp_query, 'WP_Query') && $wp_query->is_feed();
+      }
+      ```
 ```
-/**
-         * Filter: akamai_do_emit_cache_control
-         *
-         * @since 0.7.0
-         *
-         * @param bool          $do_emit Whether to emit the header.
-         * @param \WP_Query     $wp_query The main query object.
-         * @param Cache_Headers $cache This instance. Good helpers!
-         */
-        $do_emit = apply_filters(
-            'akamai_do_emit_cache_control',
-            $this->plugin->setting( 'emit-cache-control' ),
-            $wp_query,
-            $this::$instance
-        );
+
 
 /**
          * Filter: akamai_cache_control_header
@@ -43,25 +61,6 @@ The plugin "emits", ie sends / adds, two headers to WordPress: `Cache-Control` a
             $wp_query,
             $this::$instance
         );
-
-/**
-         * Filter: akamai_do_emit_cache_tags
-         *
-         * @since 0.7.0
-         *
-         * @param bool          $do_emit Whether to emit the header.
-         * @param \WP_Query     $wp_query The main query object.
-         * @param Cache_Headers $cache This instance. Good helpers!
-         */
-        $do_emit = apply_filters(
-            'akamai_do_emit_cache_tags',
-            $this->plugin->setting( 'emit-cache-tags' ),
-            $wp_query,
-            $this::$instance
-        );
-        if ( ! $do_emit ) {
-            return;
-        }
 
         /**
          * Filter: akamai_cache_include_related_tags
