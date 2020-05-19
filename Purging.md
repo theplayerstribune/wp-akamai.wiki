@@ -1,4 +1,12 @@
-...
+According to behaviors defined in the [Admin and Settings](https://github.com/theplayerstribune/wp-akamai/wiki/Admin-and-Settings) page, this plugin acts as a client for the [Akamai Fast Purge v3 API](https://learn.akamai.com/en-us/webhelp/fast-purge/fast-purge/GUID-3A497865-28DF-4CAB-A507-F588F21368F8.html). You can turn on a fair amount of logging via the settings in order to debug or watch purge activities in your logs and notices.
+
+### Direct Purges
+
+These are not implemented yet. When they are, this option will be available in the admin menu.
+
+### Purge on Update
+
+If you turn on the **Purge on Update** setting, the plugin will generate a purge request whenever an editor updates an object (a post, page, user or taxonomy) in WordPress. Using the hooks defined below,
 
 [&lt;&nbsp; Back to home](https://github.com/theplayerstribune/wp-akamai/wiki)
 
