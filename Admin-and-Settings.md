@@ -24,6 +24,8 @@ This section includes settings around purging content via the Akamai Control Cen
 
 This section will allow the user to send purge requests to Akamai directly using the PHP client. The requests will be by URL, cache tag(s), or the Akamai CP (content-provider) code for purging all, according to the current settings for Purge Network and Purge Type. This is not implemented currently due to time constraints, but would be nice! :)
 
+[&lt;&nbsp; Back to home](https://github.com/theplayerstribune/wp-akamai/wiki)
+
 ## Hooks
 
 ### Filter Hooks
@@ -68,5 +70,3 @@ This section will allow the user to send purge requests to Akamai directly using
           ?>
       }
       ```
-
-***[&lt; &nbsp; Back to home](https://github.com/theplayerstribune/wp-akamai/wiki)***
