@@ -20,7 +20,8 @@ The below hooks are specific to emitting cache headers. But you can perform furt
     - This filter can be used to short-circuit or force emitting the `Cache-Control` header. Example:
 
       ```php
-      \add_filter( 'akamai_do_emit_cache_control', '__return_false' );
+      // Ignore the admin settings.
+      \add_filter( 'akamai_do_emit_cache_control', '__return_true' );
       ```
 
       ... or ...
@@ -43,42 +44,42 @@ The below hooks are specific to emitting cache headers. But you can perform furt
           return is_a( $wp_query, 'WP_Query') && $wp_query->is_feed();
       }
       ```
-```
+-   **`akamai_cache_include_related_tags( $do_emit, $wp_query, $cache )`:**
+    - `$do_emit`    `bool`: Whether to include related object tags in the Edge-Cache_Tag header: ie the current admin menu setting.   
+      `$wp_query`   `WP_Query`: The main query object.   
+      `$cache`      `Akamai\WordPress\Cache\Cache_Headers`: The cache headers singleton instance, which has helpful helpers!
+    - This filter can be used to short-circuit or force emitting related tags in the `Edge-Cache-Tags` header. Example:
 
+      ```php
+      \add_filter( 'akamai_cache_include_related_tags', 'term_pages_only', 10, 3 );
+      function term_pages_only( $do_emit, $wp_query, $cache ) {
+          $template_types = $cache->template_types( $wp_query );
+          return in_array( 'term', $template_types, true );
+      }
+      ```
+-   **`akamai_cache_control_header( $header, $wp_query, $cache )`:**
+    - `$header` `string`: The Cache-Control header value.   
+      `$wp_query` `WP_Query`: The main query object.   
+      `$cache` `Akamai\WordPress\Cache\Cache_Headers`: The cache headers singleton instance, which has helpful helpers!
+    - This filter can be used to edit the value of the `Cache-Control` header. This is a weak spot for the plugin, since we should allow more customization in the admin settings. Therefore, you'll likely have a lot of logic here! Examples:
 
-/**
-         * Filter: akamai_cache_control_header
-         *
-         * @since 0.7.0
-         *
-         * @param string        $header The Cache-Control header value.
-         * @param \WP_Query     $wp_query The main query object.
-         * @param Cache_Headers $cache This instance. Good helpers!
-         */
-        $cache_control = apply_filters(
-            'akamai_cache_control_header',
-            $this->plugin->setting( 'cache-default-header' ),
-            $wp_query,
-            $this::$instance
-        );
-
-        /**
-         * Filter: akamai_cache_include_related_tags
-         *
-         * @since 0.7.0
-         *
-         * @param bool          $do_emit Whether to include related
-         *                      objects tags.
-         * @param \WP_Query     $wp_query The main query object.
-         * @param Cache_Headers $cache This instance. Good helpers!
-         */
-        $include_related = apply_filters(
-            'akamai_cache_include_related_tags',
-            $this->plugin->setting( 'cache-related-tags' ),
-            $wp_query,
-            $this::$instance
-        );
-```
+      ```php
+      \add_filter( 'akamai_cache_control_header', 'feeds_cache_control', 10, 2 );
+      \add_filter( 'akamai_cache_control_header', 'home_cache_control', 10, 2 );
+      function feeds_cache_control( $header, $wp_query ) {
+          return is_a( $wp_query, 'WP_Query') && $wp_query->is_feed() 
+              ? 'max-age=0, must-revalidate' 
+              : $header;
+      }
+      function home_cache_control( $header, $wp_query ) {
+          return is_a( $wp_query, 'WP_Query') 
+              && ( $wp_query->is_home() ||  $wp_query->is_posts_page() )
+              ? 'no-cache'
+              : $header;
+      }
+      ```
+-   **`akamai_emit_{$TEMPLATE}_cache_tags( $cache_tags, $wp_query, $cache )`:**
+-   **`akamai_emit_cache_tags( $cache_tags, $wp_query, $cache )`:**
 
 ### Action Hooks
 
