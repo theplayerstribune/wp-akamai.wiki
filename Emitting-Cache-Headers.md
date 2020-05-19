@@ -116,22 +116,29 @@ The below hooks are specific to emitting cache headers. But you can perform furt
 
 ### Action Hooks
 
-```
-        /**
-         * Action: akamai_pre_emit_{$HEADER_NAME}
-         * Action: akamai_post_emit_{$HEADER_NAME}
-         *
-         * Eg:
-         *    - akamai_pre_emit_cache_control
-         *    - akamai_pre_emit_edge_cache_tag
-         *
-         * @since 0.7.0
-         *
-         * @param string $value The value of the header.
-         * @param bool   $replace Whether this header will replace (or
-         *               be in a addition to) any headers already set
-         *               with the same name.
-         */
-do_action( "akamai_pre_emit_{$snake_name}", $value, $replace );
-do_action( "akamai_post_emit_{$snake_name}", $value, $replace );
-`
+-   **`akamai_pre_emit_{$HEADER_NAME}( $value, $name, $replace )`:**
+    - `$value` `string`: The value of the header.   
+      `$name` `string`: The name of the header (so you can reuse callbacks).   
+      `$replace` `bool`: Whether this header will replace (or be in a addition to) any headers already set with the same name.   
+    - This hook allows you to link some action that runs just before emitting the given header. Header names are "snake-cased" in a simple way for the action name: lowercased and dashes are converted to underscores. Examples:
+
+      ```php
+      \add_action( 'akamai_pre_emit_cache_control', 'log_emit', 10, 2 );
+      \add_action( 'akamai_pre_emit_edge_cache_tag', 'log_emit', 10, 2 );
+      function log_emit( $value, $name ) {
+          error_log( "EMITTING HEADER: {$name}: {$value}" );
+      }
+      ```
+-   **`akamai_post_emit_{$HEADER_NAME}( $value, $name, $replace )`:**
+    - `$value` `string`: The value of the header.   
+      `$name` `string`: The name of the header (so you can reuse callbacks).   
+      `$replace` `bool`: Whether this header will replace (or be in a addition to) any headers already set with the same name.   
+    - This hook allows you to link some action that runs after emitting the given header. Header names are "snake-cased" in a simple way for the action name: lowercased and dashes are converted to underscores. Examples:
+
+      ```php
+      \add_action( 'akamai_post_emit_cache_control', 'log_headers' );
+      \add_action( 'akamai_post_emit_edge_cache_tag', 'log_headers' );
+      function log_headers( $value, $name ) {
+          error_log( print_r( headers_list(), true );
+      }
+      ```
