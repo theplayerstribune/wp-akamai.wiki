@@ -68,7 +68,7 @@ The below hooks are specific to emitting cache headers. But you can perform furt
       \add_filter( 'akamai_cache_control_header', 'home_cache_control', 10, 2 );
       function feeds_cache_control( $header, $wp_query ) {
           return is_a( $wp_query, 'WP_Query') && $wp_query->is_feed() 
-              ? 'max-age=0, must-revalidate' 
+              ? 'max-age=3600, public, must-revalidate' 
               : $header;
       }
       function home_cache_control( $header, $wp_query ) {
