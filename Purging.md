@@ -14,6 +14,18 @@ If you turn on the **Purge on Update** setting, the plugin will generate a purge
 
 ### Filters
 
+-   **`akamai_do_purge( $do_purge, ...$params )`:**
+    - `$do_purge` `bool`: Whether to trigger a purge on this update: ie the current admin menu setting.   
+      `$params` `mixed`: A list of parameters defining all aspects of the queued purge. [See the codebase for the current values](https://github.com/theplayerstribune/wp-akamai/blob/mm/working/includes/purge/class-purge.php).
+    - This filter can be used to short-circuit or force "purge on update". Example:
+
+      ```php
+      // Only allow purging when settings say so AND on production:
+      \add_action( 'akamai_do_purge', 'purge_only_on_production' );
+      function purge_only_on_production( $do_purge ) {
+          return 'production' === getenv( 'WP_ENV' ) && $do_purge;
+      }
+      ```
 - `akamai_purge_post_actions` (`[ 'save_post', 'deleted_post', 'trashed_post', 'delete_attachment', 'future_to_publish' ]`)
 - `akamai_purge_post_statuses` (`[ 'publish', 'trash', 'future', 'draft' ]`)
 - TODO: `akamai_purge_term_statuses` (`[ ??? ]`)
@@ -29,20 +41,3 @@ If you turn on the **Purge on Update** setting, the plugin will generate a purge
 
 - `akamai_to_purge`
 - `akamai_purged`
-
-### Short-circuiting purge based on environment or other factors
-
-Updates include a filter, `akamai_do_purge`, that you can hook in to in order to not send a purge request. For example:
-
-```php
-function purge_only_on_production() {
-    return 'production' === getenv( 'WP_ENV' );
-}
-\add_filter( 'akamai_do_purge', 'purge_only_on_production' );
-```
-
-The filter's signature is:
-
-```php
-$do_purge = \apply_filters( 'akamai_do_purge', true, $action, $item_type, $item, $cache_tags, $purge_type );
-```
