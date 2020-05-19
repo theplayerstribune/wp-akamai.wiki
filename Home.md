@@ -6,4 +6,9 @@ Since the standard plugin also doesn't allow for Cache Tags, this fork has been 
 
 Pages here are created to explain the changes integrated into the (default) [`mm/working` branch](https://github.com/theplayerstribune/wp-akamai/tree/mm/working), as distinct from the default capabilities of the original plugin.
 
-Each page explains a little about the given action, and documents customization hooks (filters and actions). A good place to start is [Admin and Settings](https://github.com/theplayerstribune/wp-akamai/wiki/Admin-and-Settings), detailing the updated admin menu pictured below:
+Each page explains a little about the given action, and documents customization hooks (filters and actions):
+
+> 1.  **[Admin and Settings](https://github.com/theplayerstribune/wp-akamai/wiki/Admin-and-Settings)**
+> 2.  **[Emitting Cache Headers]()**
+> 3.  **[Purging]()**
+> 4.  **[Cache Tags]()**
