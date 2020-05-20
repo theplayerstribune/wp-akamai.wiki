@@ -6,7 +6,7 @@ These are not implemented yet. When they are, this option will be available in t
 
 ### Purge on Update
 
-If you turn on the **Purge on Update** setting, the plugin will generate a purge request whenever an editor updates an object (a post, page, user or taxonomy) in WordPress. Using the hooks defined below,
+If you turn on the **Purge on Update** setting, the plugin will generate a purge request whenever an editor updates an object (a post, page, user or taxonomy) in WordPress. The purges will, by default, follow the settings in the admin menu, but using the hooks defined below you can customize exactly when and how the purge will fire.
 
 [&lt;&nbsp; Back to home](https://github.com/theplayerstribune/wp-akamai/wiki)
 
