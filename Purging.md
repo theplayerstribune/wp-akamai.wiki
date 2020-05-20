@@ -26,18 +26,21 @@ If you turn on the **Purge on Update** setting, the plugin will generate a purge
           return 'production' === getenv( 'WP_ENV' ) && $do_purge;
       }
       ```
-- `akamai_purge_post_actions` (`[ 'save_post', 'deleted_post', 'trashed_post', 'delete_attachment', 'future_to_publish' ]`)
-- `akamai_purge_post_statuses` (`[ 'publish', 'trash', 'future', 'draft' ]`)
-- TODO: `akamai_purge_term_statuses` (`[ ??? ]`)
-- `akamai_related_taxonomies` (`$taxonomies`)
-- `akamai_always_purged_tags` (`$tags, $ak_cache_tags_instance`)
-- `akamai_always_cached_tags` (`$tags, $ak_cache_tags_instance`)
-- `akamai_purge_post_related_posts` (`$tags, $post, $ak_cache_tags_instance`)
-- `akamai_purge_post_related_terms` ("")
-- `akamai_purge_post_related_authors` ("")
-- `akamai_purge_post_tags` ("")
+- `akamai_purge_post_actions( $actions )`   
+  `[ 'save_post', 'deleted_post', 'trashed_post', 'delete_attachment', 'future_to_publish' ]`
+- `akamai_purge_term_actions( $actions )`   
+  `[ 'edit_term', 'delete_term' ]`
+- `akamai_purge_post_statuses( $statuses )`   
+  `[ 'publish', 'trash', 'future', 'draft' ]`
+- `akamai_purge_post_types( $types )`   
+  `[ 'post', 'page' ]`
+- `akamai_purge_taxonomies( $taxonomies )`   
+  `[ ... all taxonomies ... ]`
+- `akamai_purge_notice_failure( $message )`
+- `akamai_purge_notice_success( $message )`
 
 ### Actions
 
-- `akamai_to_purge`
-- `akamai_purged`
+- `akamai_to_purge( $params )`
+- `akamai_to_purge_{$OBJECT_TYPE}( $params )`
+- `akamai_purged_{$OBJECT_TYPE}( $response, $params )`
