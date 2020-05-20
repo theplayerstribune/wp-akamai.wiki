@@ -14,9 +14,9 @@ If you turn on the **Purge on Update** setting, the plugin will generate a purge
 
 ### Filters
 
--   **`akamai_do_purge( $do_purge, $purge_params )`:**
+-   **`akamai_do_purge( $do_purge, $params )`:**
     - `$do_purge` `bool`: Whether to trigger a purge on this update: ie the current admin menu setting.   
-      `$purge_params` `array`: A hash of parameters with purge information. First and foremost is `$purge_params['ctx']`, with a mutable copy of the `Purge\Context`, but you can check for more params in [the codebase](https://github.com/theplayerstribune/wp-akamai/blob/mm/working/includes/purge/class-purge.php).
+      `$params` `array`: A hash of parameters with purge information. First and foremost is `$params['ctx']`, with a mutable copy of the `Purge\Context`, but you can check for more params in [the codebase](https://github.com/theplayerstribune/wp-akamai/blob/mm/working/includes/purge/class-purge.php).
     - This filter can be used to short-circuit or force "purge on update". Example:
 
       ```php
