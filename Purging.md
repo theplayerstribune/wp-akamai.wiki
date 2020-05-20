@@ -41,6 +41,7 @@ If you turn on the **Purge on Update** setting, the plugin will generate a purge
 
 ### Actions
 
-- `akamai_to_purge( $params )`
-- `akamai_to_purge_{$OBJECT_TYPE}( $params )`
-- `akamai_purged_{$OBJECT_TYPE}( $response, $params )`
+- `akamai_pre_purge( $params )`
+- `akamai_pre_purge_{$OBJECT_TYPE}( $params )`
+- `akamai_post_purge( $response, $params )`
+- `akamai_post_purge_{$OBJECT_TYPE}( $response, $params )`
