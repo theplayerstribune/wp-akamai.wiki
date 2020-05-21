@@ -1,5 +1,7 @@
 The plugin register a few functions in the global namespace for ease in integrating the plugin and referencing customization hooks.
 
+[&lt;&nbsp; Back to home](https://github.com/theplayerstribune/wp-akamai/wiki)
+
 ### Functions
 
 > *Each of these functions calls a filter hook of the same name, defined below, that should be used to integrate custom post types and taxonomies, or to change the basic behavior of post purging.*
