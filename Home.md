@@ -9,6 +9,7 @@ Pages here are created to explain the changes integrated into the (default) [`mm
 Each page explains a little about the given action, and documents customization hooks (filters and actions):
 
 > 1.  **[Admin and Settings](https://github.com/theplayerstribune/wp-akamai/wiki/Admin-and-Settings)**
-> 2.  [Emitting Cache Headers](https://github.com/theplayerstribune/wp-akamai/wiki/Emitting-Cache-Headers)
-> 3.  [Purging](https://github.com/theplayerstribune/wp-akamai/wiki/Purging)
-> 4.  [Cache Tags](https://github.com/theplayerstribune/wp-akamai/wiki/Cache-Tags)
+> 2.  [Global Functions](https://github.com/theplayerstribune/wp-akamai/wiki/Globally-defined-Functions)
+> 3.  [Emitting Cache Headers](https://github.com/theplayerstribune/wp-akamai/wiki/Emitting-Cache-Headers)
+> 4.  [Purging](https://github.com/theplayerstribune/wp-akamai/wiki/Purging)
+> 5.  [Cache Tags](https://github.com/theplayerstribune/wp-akamai/wiki/Cache-Tags)
