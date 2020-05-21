@@ -30,12 +30,6 @@ If you turn on the **Purge on Update** setting, the plugin will generate a purge
   `[ 'save_post', 'deleted_post', 'trashed_post', 'delete_attachment', 'future_to_publish' ]`
 - `akamai_purge_term_actions( $actions )`   
   `[ 'edit_term', 'delete_term' ]`
-- `akamai_purge_post_statuses( $statuses )`   
-  `[ 'publish', 'trash', 'future', 'draft' ]`
-- `akamai_purge_post_types( $types )`   
-  `[ 'post', 'page' ]`
-- `akamai_purge_taxonomies( $taxonomies )`   
-  `[ ... all taxonomies ... ]`
 - `akamai_purge_notice_failure( $message )`
 - `akamai_purge_notice_success( $message )`
 
