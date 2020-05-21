@@ -90,7 +90,7 @@ The below hooks are specific to emitting cache headers. But you can perform furt
       // Given a custom post type of video, add a special tag to all video posts:
       \add_filter( 'akamai_emit_video_cache_tags', 'add_general_video_tag', 10, 3 );
       function add_general_video_tag( $cache_tags, $wp_query, $cache ) {
-          $cache_tags[] = $cache->tagger->get_site_prefix() . '-video-all';
+          $cache_tags[] = $cache->ct->get_site_prefix() . '-video-all';
           return $cache_tags;
       }
       ```
@@ -105,11 +105,11 @@ The below hooks are specific to emitting cache headers. But you can perform furt
       $your_ctx = $this;
       \add_filter( 'akamai_emit_cache_tags', 'remove_video_tags_from_preview', 10, 3 );
       function remove_video_tags_from_preview( $cache_tags, $wp_query, $cache ) use ( $your_ctx ) {
-          $special_tag = $cache->tagger->get_site_prefix() . '-video-all';
+          $special_tag = $cache->ct->get_site_prefix() . '-video-all';
           if ( $your_ctx->some_check() && in_array( $special_tag, $cache_tags, true ) ) {
               return [
-                  $cache->tagger->get_site_tag(),
-                  $cache->tagger->get_template_tag( 'preview' ),
+                  $cache->ct->get_site_tag(),
+                  $cache->ct->get_template_tag( 'preview' ),
               ];
           }
           return $cache_tags;
