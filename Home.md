@@ -1,6 +1,6 @@
 ![](https://github.com/theplayerstribune/wp-akamai/raw/mm/working/assets/banner-1544x500.jpg)
 
-This is a fork for MinuteMedia properties currently on WordPress that need to use Akamai CDN network.
+This is a fork for MinuteMedia properties currently on WordPress that need to use the Akamai CDN network.
 
 Since the standard plugin also doesn't allow for Cache Tags, this fork has been updated to handle that technology, largely copying the format used by [Fastly's WP Plugin](https://github.com/fastly/WordPress-Plugin) (which calls their tag-caching/purging system "Surrogate Keys").
 
