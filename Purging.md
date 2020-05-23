@@ -30,8 +30,8 @@ If you turn on the **Purge on Update** setting, the plugin will generate a purge
   `[ 'save_post', 'deleted_post', 'trashed_post', 'delete_attachment', 'future_to_publish' ]`
 - `akamai_purge_term_actions( $actions )`   
   `[ 'edit_term', 'delete_term' ]`
-- `akamai_purge_notice_failure( $message )`
-- `akamai_purge_notice_success( $message )`
+- `akamai_purge_notice_failure( $message, $response, $purge_ctx )`
+- `akamai_purge_notice_success( $message, $response, $purge_ctx )`
 
 ### Actions
 
